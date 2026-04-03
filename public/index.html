@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App - Create, Read, Update, Delete</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Notes App</h1>
+            <p class="subtitle">Manage your notes with ease</p>
+        </header>
+
+        <main>
+            <!-- Note Editor Section -->
+            <section class="editor-section">
+                <h2 id="editor-title">Create New Note</h2>
+                <form id="note-form">
+                    <div class="form-group">
+                        <label for="note-title">Title</label>
+                        <input 
+                            type="text" 
+                            id="note-title" 
+                            placeholder="Enter note title..." 
+                            required
+                            maxlength="100"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="note-content">Content</label>
+                        <textarea 
+                            id="note-content" 
+                            placeholder="Write your note here..." 
+                            required
+                            rows="8"
+                        ></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">
+                            <span id="submit-text">Create Note</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancel-btn" style="display: none;">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Notes List Section -->
+            <section class="notes-section">
+                <div class="notes-header">
+                    <h2>Your Notes</h2>
+                    <span class="notes-count" id="notes-count">0 notes</span>
+                </div>
+                <div id="notes-container" class="notes-container">
+                    <div class="loading">Loading notes...</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
